@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>planAsado</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+
+  <body>
+    <div class="container">
+      <header>
+        <h1>planA</h1>
+        <p class="subtitulo">
+          Si el plan asado, calculá cuánta carne comprar y cuánto dinero aporta cada persona sin quedarte corto.
+        </p>
+        <p class="acceso-rapido">
+          <a href="#seccion-antes">Ir directo a la calculadora</a>
+        </p>
+      </header>
+
+      <main>
+        <!-- Sección 1: Guía -->
+        <section id="seccion-guia" class="card">
+          <h2>A tener en cuenta</h2>
+          <p>
+            Organizar un asado para amigos o familia suele generar la misma duda:
+            ¿cuánto compro? Como regla general, se calcula <strong>0,50 kg de carne por adulto</strong>
+            y <strong>0,25 kg por niño</strong>, sumando luego los extras tradicionales.
+          </p>
+
+          <figure class="imagen-destacada">
+            <img
+              src="./asado.jpg"
+              alt="Parrilla encendida con cortes de carne vacuna: vacío y costillas asándose a las brasas"
+            />
+            <figcaption>
+              Un buen fuego y las cantidades justas son la clave del éxito.
+            </figcaption>
+          </figure>
+
+          <h3>Consejos rápidos antes de prender el fuego</h3>
+          <ul class="lista-consejos">
+            <li>Calculá aproximadamente 1 kg de carbón o leña por cada kilo de carne.</li>
+            <li>Sacá la carne de la heladera 30 minutos antes para que tome temperatura ambiente.</li>
+            <li>Usá sal parrillera (entrefina) justo antes de apoyar los cortes en la parrilla.</li>
+          </ul>
+
+          <p>
+            ¿Querés conocer más sobre los cortes tradicionales? Podés consultar esta
+            <a
+              href="https://es.wikipedia.org/wiki/Asado"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              guía sobre el asado argentino
+            </a>.
+          </p>
+        </section>
+
+        <!-- Sección 2: Antes del asado -->
+        <section id="seccion-antes" class="card">
+          <h2>Antes del asado, qué comprar?</h2>
+          <p>
+            Ingresá cantidades enteras de personas y el precio por kilo de carne. Podés sumar
+            opcionales base o agregar rubros extra (como previa, postre u otros) de forma dinámica.
+          </p>
+
+          <form id="antes-form">
+            <div class="campo">
+              <label for="adultos">Cantidad de adultos (obligatorio):</label>
+              <input type="number" id="adultos" min="1" step="1" placeholder="Ej: 6" required />
+            </div>
+
+            <div class="campo">
+              <label for="ninos">Cantidad de niños:</label>
+              <input type="number" id="ninos" min="0" step="1" value="0" placeholder="Ej: 2" />
+            </div>
+
+            <div class="campo">
+              <label for="precio-kilo">Precio del kilo de carne en $ (obligatorio):</label>
+              <!-- type="text" + inputmode="numeric" permite mostrar el separador de miles (.) -->
+              <input
+                type="text"
+                inputmode="numeric"
+                id="precio-kilo"
+                placeholder="Ej: 12.000"
+                autocomplete="off"
+                required
+              />
+            </div>
+
+            <!-- Opcionales base -->
+            <fieldset class="grupo-extras">
+              <legend>Opcionales (tildá y cargá el importe estimado en $)</legend>
+
+              <div class="extra-fila" data-item="chorizos/morcillas">
+                <label class="opcion-extra">
+                  <input type="checkbox" class="extra-check" />
+                  chorizos/morcillas
+                </label>
+                <input
+                  type="text"
+                  inputmode="numeric"
+                  class="extra-monto"
+                  placeholder="Monto $"
+                  autocomplete="off"
+                  disabled
+                />
+              </div>
+
+              <div class="extra-fila" data-item="leña">
+                <label class="opcion-extra">
+                  <input type="checkbox" class="extra-check" />
+                  leña
+                </label>
+                <input
+                  type="text"
+                  inputmode="numeric"
+                  class="extra-monto"
+                  placeholder="Monto $"
+                  autocomplete="off"
+                  disabled
+                />
+              </div>
+
+              <div class="extra-fila" data-item="bebidas/hielo">
+                <label class="opcion-extra">
+                  <input type="checkbox" class="extra-check" />
+                  bebidas/hielo
+                </label>
+                <input
+                  type="text"
+                  inputmode="numeric"
+                  class="extra-monto"
+                  placeholder="Monto $"
+                  autocomplete="off"
+                  disabled
+                />
+              </div>
+
+              <div class="extra-fila" data-item="pan/vegetales">
+                <label class="opcion-extra">
+                  <input type="checkbox" class="extra-check" />
+                  pan/vegetales
+                </label>
+                <input
+                  type="text"
+                  inputmode="numeric"
+                  class="extra-monto"
+                  placeholder="Monto $"
+                  autocomplete="off"
+                  disabled
+                />
+              </div>
+
+              <!-- Contenedor donde insertAdjacentHTML() agrega previa, postre, otros -->
+              <div id="extras-dinamicos"></div>
+            </fieldset>
+
+            <!-- Alta dinámica de ítems adicionales -->
+            <div class="barra-dinamica">
+              <label for="nuevo-item-tipo">Agregar ítem extra:</label>
+              <select id="nuevo-item-tipo">
+                <option value="previa">previa</option>
+                <option value="postre">postre</option>
+                <option value="otros">otros</option>
+              </select>
+              <button type="button" id="btn-agregar-item" class="btn btn-secondary">
+                Agregar ítem
+              </button>
+            </div>
+
+            <div class="botones">
+              <button type="submit" class="btn btn-primary">Calcular compras</button>
+              <button type="button" id="btn-limpiar-antes" class="btn btn-secondary">
+                Limpiar pantalla
+              </button>
+            </div>
+          </form>
+
+          <div id="output-antes" class="output hide"></div>
+        </section>
+
+        <!-- Sección 3: Después del asado -->
+        <section id="seccion-despues" class="card">
+          <h2>Después del asado, rendición gastos!</h2>
+          <p>
+            Indicá si una sola persona compró todo o completá quién compró cada ítem de la sección
+            anterior. Podés modificar valores y recalcular las veces que necesites.
+          </p>
+
+          <form id="rendicion-form">
+            <div class="campo">
+              <label class="opcion-extra">
+                <input type="checkbox" id="compra-unica" />
+                Una sola persona compró todo el asado
+              </label>
+            </div>
+
+            <div id="bloque-comprador-unico" class="campo hide">
+              <label for="comprador-unico">Nombre de quien compró todo:</label>
+              <input type="text" id="comprador-unico" placeholder="Ej: Juan" />
+            </div>
+
+            <div id="lista-rendicion-items"></div>
+
+            <div class="botones">
+              <button type="submit" class="btn btn-primary">Calcular rendición</button>
+              <button type="button" id="btn-limpiar-todo" class="btn btn-secondary">
+                Limpiar pantalla
+              </button>
+            </div>
+          </form>
+
+          <div id="output-despues" class="output hide"></div>
+        </section>
+      </main>
+
+      <footer>
+        <p>Proyecto final de Práctica Profesionalizante I — Desarrollado por Luis Carrillo.</p>
+        <p>
+          Ver código en
+          <a href="https://github.com/luisnguitjab/planA.git" target="_blank" rel="noopener noreferrer">
+            Mi repositorio de GitHub
+          </a>
+        </p>
+      </footer>
+    </div>
+
+    <script src="./script.js"></script>
+  </body>
+</html>
