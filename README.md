@@ -22,13 +22,13 @@ Aplicación web interactiva desarrollada en **HTML, CSS y JavaScript** para plan
 
 Podés probar la aplicación directamente desde el navegador en:
 
-- `https://tu-usuario.github.io/nombre-del-repositorio/` *(reemplazá por el enlace real una vez activado GitHub Pages)*
+- `https://luisnguitjab.github.io/planA/` 
 
 ## Autor y fecha
 
-- **Autor:** Tu Nombre
+- **Autor:** Luis Carrillo
 - **Materia:** Práctica Profesionalizante I — IES 9-008 Manuel Belgrano
-- **Fecha:** Diciembre de 2026
+- **Fecha:** diciembre de 2026
 
 ## Estructura del proyecto
 
