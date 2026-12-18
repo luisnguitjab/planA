@@ -51,7 +51,7 @@ planAsado/
 
 1. Descargá o cloná este repositorio:
    ```bash
-   git clone https://github.com/tu-usuario/nombre-del-repositorio.git
+   git clone https://github.com/luisnguitjab/planA.git
    ```
 2. Asegurate de tener `index.html`, `styles.css`, `script.js` y `asado.jpg` en la misma carpeta.
 3. Abrí el archivo `index.html` con doble clic en tu navegador favorito (o desde GitHub Pages).
