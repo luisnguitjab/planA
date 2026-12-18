@@ -1,4 +1,4 @@
-# planAsado (Asadómetro)
+# planAsado
 
 Aplicación web interactiva desarrollada en **HTML, CSS y JavaScript** para planificar las compras antes de un asado y rendir o redistribuir los gastos reales entre los participantes después de comer.
 
